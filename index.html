@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>แจ้งอาการหลังฉีดวัคซีน | รพ.โพนทอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --card:#FFFFFF;
+    --ink:#1F2A24;
+    --muted:#6B7A73;
+    --teal:#0F6B5C;
+    --teal-dark:#0A4F44;
+    --teal-tint:#E4F0EC;
+    --line:#E4E0D6;
+    --mild:#4C8C6B;
+    --mild-tint:#EAF5EE;
+    --warn:#C8862B;
+    --warn-tint:#FCF1DF;
+    --danger:#C0392B;
+    --danger-tint:#FBEAE7;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Sarabun',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Prompt',sans-serif;}
+
+  /* header */
+  .hero{
+    background:linear-gradient(160deg,var(--teal) 0%,var(--teal-dark) 100%);
+    color:#fff;
+    padding:28px 20px 34px;
+    border-radius:0 0 28px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-40px; top:-40px;
+    width:160px;height:160px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.07);
+  }
+  .hero .eyebrow{
+    font-size:13px;
+    letter-spacing:0.04em;
+    opacity:0.85;
+    margin-bottom:6px;
+  }
+  .hero h1{
+    font-size:22px;
+    font-weight:700;
+    margin:0 0 8px;
+    position:relative;
+  }
+  .hero p{
+    font-size:14.5px;
+    margin:0;
+    opacity:0.92;
+    max-width:34em;
+    position:relative;
+  }
+
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 60px;}
+
+  /* stepper */
+  .stepper{
+    display:flex;
+    gap:8px;
+    margin:-18px 0 20px;
+    position:relative;
+    z-index:2;
+  }
+  .step{
+    flex:1;
+    background:var(--card);
+    border-radius:12px;
+    padding:10px 8px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(15,40,32,0.07);
+    border:1px solid var(--line);
+  }
+  .step .num{
+    font-family:'Prompt',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--teal);
+  }
+  .step .lbl{font-size:11.5px;color:var(--muted);margin-top:2px;}
+
+  /* card sections */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin-bottom:16px;
+  }
+  .card h2{
+    font-size:16.5px;
+    margin:0 0 4px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2 .n{
+    width:26px;height:26px;
+    flex:none;
+    border-radius:50%;
+    background:var(--teal-tint);
+    color:var(--teal-dark);
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card .sub{font-size:13px;color:var(--muted);margin:0 0 16px 34px;}
+
+  label.field{display:block;margin-bottom:14px;}
+  label.field:last-child{margin-bottom:0;}
+  .field-label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .field-label .req{color:var(--danger);margin-right:3px;}
+  .field-label .opt{color:var(--muted);font-weight:400;font-size:12.5px;}
+
+  input[type=text],input[type=tel],input[type=date],input[type=time],select,textarea{
+    width:100%;
+    font-family:'Sarabun',sans-serif;
+    font-size:16px;
+    padding:12px 13px;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    background:#FCFBF8;
+    color:var(--ink);
+    appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%236B7A73' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:36px;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px var(--teal-tint);
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:380px){.grid2{grid-template-columns:1fr;}}
+
+  /* symptom checklist */
+  .chk-grid{display:flex;flex-direction:column;gap:8px;}
+  .chk{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:12px 13px;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    background:#FCFBF8;
+    cursor:pointer;
+  }
+  .chk input{
+    width:20px;height:20px;
+    margin-top:1px;
+    accent-color:var(--teal);
+    flex:none;
+  }
+  .chk span{font-size:14.5px;}
+  .chk:has(input:checked){
+    border-color:var(--teal);
+    background:var(--teal-tint);
+  }
+  .other-box{margin-top:8px;display:none;}
+  .other-box.show{display:block;}
+
+  /* severity — signature element */
+  .severity{display:flex;flex-direction:column;gap:10px;}
+  .sev-option{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px;
+    border-radius:14px;
+    border:2px solid var(--line);
+    cursor:pointer;
+    background:#FCFBF8;
+    position:relative;
+  }
+  .sev-option input{position:absolute;opacity:0;width:0;height:0;}
+  .sev-dot{
+    width:34px;height:34px;
+    border-radius:50%;
+    flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+  }
+  .sev-text .t{font-weight:600;font-size:15px;}
+  .sev-text .d{font-size:12.5px;color:var(--muted);margin-top:1px;}
+  .sev-option.mild .sev-dot{background:var(--mild-tint);color:var(--mild);}
+  .sev-option.warn .sev-dot{background:var(--warn-tint);color:var(--warn);}
+  .sev-option.danger .sev-dot{background:var(--danger-tint);color:var(--danger);}
+  .sev-option.mild:has(input:checked){border-color:var(--mild);background:var(--mild-tint);}
+  .sev-option.warn:has(input:checked){border-color:var(--warn);background:var(--warn-tint);}
+  .sev-option.danger:has(input:checked){border-color:var(--danger);background:var(--danger-tint);}
+
+  .emergency-note{
+    display:flex;gap:10px;
+    background:var(--danger-tint);
+    border:1px solid #EFC9C2;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:13.5px;
+    color:#7A2E23;
+    margin-top:14px;
+  }
+
+  button.submit{
+    width:100%;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    font-family:'Prompt',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    padding:16px;
+    border-radius:13px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button.submit:active{background:var(--teal-dark);}
+  button.submit:disabled{background:#A9BDB7;}
+
+  .privacy{
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:14px;
+    line-height:1.6;
+  }
+
+  /* result states */
+  .result{
+    display:none;
+    text-align:center;
+    padding:40px 20px;
+  }
+  .result.show{display:block;}
+  .result .icon{
+    width:64px;height:64px;
+    border-radius:50%;
+    background:var(--teal-tint);
+    color:var(--teal);
+    font-size:30px;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+  }
+  .result h2{font-size:19px;margin:0 0 8px;}
+  .result p{color:var(--muted);font-size:14.5px;margin:0 0 20px;}
+  .result button{
+    background:none;border:1.5px solid var(--line);
+    padding:11px 22px;border-radius:11px;
+    font-family:'Sarabun',sans-serif;font-size:14.5px;
+    cursor:pointer;color:var(--ink);
+  }
+
+  #formArea.hidden{display:none;}
+  .err{color:var(--danger);font-size:12.5px;margin-top:5px;display:none;}
+  .err.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">โรงพยาบาลโพนทอง · งานสร้างเสริมภูมิคุ้มกันโรค (EPI)</div>
+  <h1>แจ้งอาการหลังฉีดวัคซีน</h1>
+  <p>หากลูกหลานของท่านมีอาการผิดปกติหลังฉีดวัคซีน กรุณากรอกแบบฟอร์มนี้ ทีมงานจะติดตามอาการและติดต่อกลับโดยเร็ว</p>
+</div>
+
+<div class="wrap">
+
+  <div class="stepper">
+    <div class="step"><div class="num">1</div><div class="lbl">ข้อมูลเด็ก</div></div>
+    <div class="step"><div class="num">2</div><div class="lbl">วัคซีน</div></div>
+    <div class="step"><div class="num">3</div><div class="lbl">อาการ</div></div>
+    <div class="step"><div class="num">4</div><div class="lbl">ความรุนแรง</div></div>
+  </div>
+
+  <div id="formArea">
+  <form id="aefiForm">
+
+    <!-- 1. ข้อมูลเด็กและผู้ปกครอง -->
+    <div class="card">
+      <h2><span class="n">1</span>ข้อมูลเด็กและผู้ปกครอง</h2>
+      <p class="sub">ใช้สำหรับติดตามอาการและติดต่อกลับเท่านั้น</p>
+
+      <label class="field">
+        <span class="field-label"><span class="req">*</span>ชื่อ - นามสกุลเด็ก</span>
+        <input type="text" id="childName" required placeholder="เช่น ด.ช. สมชาย ใจดี">
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span class="field-label">HN <span class="opt">(ถ้าทราบ)</span></span>
+          <input type="text" id="hn" placeholder="เลข HN">
+        </label>
+        <label class="field">
+          <span class="field-label"><span class="req">*</span>เบอร์โทรผู้ปกครอง</span>
+          <input type="tel" id="phone" required placeholder="08X-XXX-XXXX" inputmode="numeric">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label">ชื่อผู้แจ้ง <span class="opt">(ถ้าไม่ใช่บิดามารดา)</span></span>
+        <input type="text" id="reporterName" placeholder="เช่น ญาติ / ผู้ดูแล">
+      </label>
+    </div>
+
+    <!-- 2. วัคซีนที่ได้รับ -->
+    <div class="card">
+      <h2><span class="n">2</span>วัคซีนที่ได้รับ</h2>
+      <p class="sub">เลือกช่วงอายุ/นัดครั้งที่ก่อน แล้วเลือกวัคซีนที่ได้รับในนัดนั้น</p>
+
+      <label class="field">
+        <span class="field-label"><span class="req">*</span>ช่วงอายุ / นัดครั้งที่</span>
+        <select id="ageGroup" required>
+          <option value="" disabled selected>— เลือกช่วงอายุ —</option>
+          <option value="2m">อายุ 2 เดือน (นัดครั้งที่ 2)</option>
+          <option value="4m">อายุ 4 เดือน (นัดครั้งที่ 3)</option>
+          <option value="6m">อายุ 6 เดือน (นัดครั้งที่ 4)</option>
+          <option value="9m">อายุ 9 เดือน (นัดครั้งที่ 5)</option>
+          <option value="12m">อายุ 12 เดือน (นัดครั้งที่ 6)</option>
+          <option value="18m">อายุ 18 เดือน (นัดครั้งที่ 7)</option>
+          <option value="2.5y">อายุ 2 ปีครึ่ง (นัดครั้งที่ 8)</option>
+          <option value="4y">อายุ 4 ปี (นัดครั้งที่ 9)</option>
+          <option value="p5a">ป.5 (นัดครั้งที่ 10)</option>
+          <option value="p5b">ป.5 +6 เดือน (นัดครั้งที่ 11)</option>
+          <option value="12y">อายุ 12 ปี (นัดครั้งที่ 12)</option>
+          <option value="other">อื่นๆ / ไม่แน่ใจช่วงอายุ</option>
+        </select>
+      </label>
+
+      <div class="field" id="vaccineListBox" style="display:none;">
+        <span class="field-label"><span class="req">*</span>วัคซีนที่ได้รับในนัดนี้ <span class="opt">(เลือกได้มากกว่า 1 อย่าง)</span></span>
+        <div class="chk-grid" id="vaccineChkGrid"></div>
+      </div>
+      <div class="err" id="vaccineErr">กรุณาเลือกวัคซีนที่ได้รับอย่างน้อย 1 รายการ</div>
+
+      <div class="other-box" id="vaccineOtherBox">
+        <label class="field">
+          <span class="field-label">ระบุชื่อวัคซีน</span>
+          <input type="text" id="vaccineOther" placeholder="ชื่อวัคซีน">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label"><span class="req">*</span>วันที่ฉีดวัคซีน</span>
+        <input type="date" id="vaccineDate" required>
+      </label>
+    </div>
+
+    <!-- 3. อาการที่พบ -->
+    <div class="card">
+      <h2><span class="n">3</span>อาการที่พบ</h2>
+      <p class="sub">เลือกได้มากกว่า 1 ข้อ</p>
+
+      <div class="chk-grid" id="symptomGrid">
+        <label class="chk"><input type="checkbox" value="มีไข้"><span>มีไข้</span></label>
+        <label class="chk"><input type="checkbox" value="ผื่น/ลมพิษ"><span>ผื่น / ลมพิษ</span></label>
+        <label class="chk"><input type="checkbox" value="บวมแดงร้อนตรงที่ฉีด"><span>บวม แดง ร้อน ตรงที่ฉีด</span></label>
+        <label class="chk"><input type="checkbox" value="บวมนานเกิน 3 วัน"><span>บวมนานเกิน 3 วัน</span></label>
+        <label class="chk"><input type="checkbox" value="ร้องกวนไม่หยุด"><span>ร้องกวนไม่หยุด ปลอบไม่นิ่ง</span></label>
+        <label class="chk"><input type="checkbox" value="ซึมไม่ค่อยรู้สึกตัว"><span>ซึม ไม่ค่อยรู้สึกตัว</span></label>
+        <label class="chk"><input type="checkbox" value="ชัก"><span>ชัก</span></label>
+        <label class="chk"><input type="checkbox" value="แขนขาอ่อนแรง"><span>แขนขาอ่อนแรง</span></label>
+        <label class="chk"><input type="checkbox" value="หายใจลำบาก/แพ้รุนแรง"><span>หายใจลำบาก / แพ้รุนแรง</span></label>
+        <label class="chk" id="otherChk"><input type="checkbox" value="อื่นๆ"><span>อื่นๆ</span></label>
+      </div>
+
+      <div class="other-box" id="symptomOtherBox">
+        <label class="field">
+          <span class="field-label">ระบุอาการอื่นๆ</span>
+          <input type="text" id="symptomOther" placeholder="อธิบายอาการ">
+        </label>
+      </div>
+
+      <label class="field" style="margin-top:14px;">
+        <span class="field-label"><span class="req">*</span>วันที่เริ่มมีอาการ</span>
+        <div class="grid2">
+          <input type="date" id="symptomDate" required>
+          <input type="time" id="symptomTime">
+        </div>
+      </label>
+    </div>
+
+    <!-- 4. ความรุนแรง -->
+    <div class="card">
+      <h2><span class="n">4</span>ความรุนแรงของอาการ</h2>
+      <p class="sub">ประเมินตามความรู้สึกของท่าน</p>
+
+      <div class="severity">
+        <label class="sev-option mild">
+          <input type="radio" name="severity" value="ไม่มาก">
+          <div class="sev-dot">●</div>
+          <div class="sev-text">
+            <div class="t">ไม่มาก</div>
+            <div class="d">อาการเล็กน้อย สังเกตอาการที่บ้านได้</div>
+          </div>
+        </label>
+        <label class="sev-option warn">
+          <input type="radio" name="severity" value="ต้องมาพบแพทย์">
+          <div class="sev-dot">●</div>
+          <div class="sev-text">
+            <div class="t">ต้องมาพบแพทย์</div>
+            <div class="d">อาการที่ควรให้แพทย์ตรวจประเมิน</div>
+          </div>
+        </label>
+        <label class="sev-option danger">
+          <input type="radio" name="severity" value="ฉุกเฉิน">
+          <div class="sev-dot">●</div>
+          <div class="sev-text">
+            <div class="t">ฉุกเฉิน</div>
+            <div class="d">อาการรุนแรง ต้องไปโรงพยาบาลทันที</div>
+          </div>
+        </label>
+      </div>
+      <div class="err" id="severityErr">กรุณาเลือกระดับความรุนแรง</div>
+
+      <div class="emergency-note">
+        ⚠️ หากมีอาการชัก หายใจลำบาก หน้าบวม ปากบวม หรือซึมมาก <b>ให้รีบไปโรงพยาบาลทันที</b> ไม่ต้องรอกรอกแบบฟอร์มนี้ก่อน
+      </div>
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">ส่งข้อมูลแจ้งอาการ</button>
+    <p class="privacy">ข้อมูลนี้ใช้เพื่อการติดตามความปลอดภัยของวัคซีนโดยเจ้าหน้าที่ EPI รพ.โพนทอง เท่านั้น</p>
+  </form>
+  </div>
+
+  <div class="result" id="resultOk">
+    <div class="icon">✓</div>
+    <h2>ส่งข้อมูลเรียบร้อยแล้ว</h2>
+    <p>ขอบคุณที่แจ้งข้อมูล ทีมงานจะติดตามและติดต่อกลับหากจำเป็น</p>
+    <button type="button" onclick="resetForm()">แจ้งอาการอีกครั้ง</button>
+  </div>
+
+  <div class="result" id="resultErr">
+    <div class="icon" style="background:var(--danger-tint);color:var(--danger);">!</div>
+    <h2>ส่งข้อมูลไม่สำเร็จ</h2>
+    <p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p>
+    <button type="button" onclick="document.getElementById('resultErr').classList.remove('show');document.getElementById('formArea').classList.remove('hidden');">ลองอีกครั้ง</button>
+  </div>
+
+</div>
+
+<script>
+// ===== ตั้งค่า: ใส่ URL ของ Google Apps Script Web App ที่ deploy แล้ว =====
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec"; // TODO: แทนที่ด้วย URL จริง
+
+// ===== ข้อมูลวัคซีนแยกตามช่วงอายุ (ภาษาไทย) =====
+const VACCINE_MAP = {
+  "2m": [
+    "วัคซีนรวม คอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ (เข็มที่ 1)",
+    "โปลิโอชนิดฉีด (เข็มที่ 1)",
+    "โรต้าไวรัส (ครั้งที่ 1)"
+  ],
+  "4m": [
+    "วัคซีนรวม คอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ (เข็มที่ 2)",
+    "โปลิโอชนิดฉีด (เข็มที่ 2)",
+    "โรต้าไวรัส (ครั้งที่ 2)"
+  ],
+  "6m": [
+    "วัคซีนรวม คอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ (เข็มที่ 3)",
+    "โปลิโอชนิดหยอด (ครั้งที่ 1)",
+    "โรต้าไวรัส (ครั้งที่ 3)"
+  ],
+  "9m": [
+    "หัด-คางทูม-หัดเยอรมัน (เข็มที่ 1)"
+  ],
+  "12m": [
+    "ไข้สมองอักเสบเจอี (เข็มที่ 1)"
+  ],
+  "18m": [
+    "คอตีบ-บาดทะยัก-ไอกรน (กระตุ้น)",
+    "โปลิโอชนิดหยอด (ครั้งที่ 2)",
+    "หัด-คางทูม-หัดเยอรมัน (เข็มที่ 2)"
+  ],
+  "2.5y": [
+    "ไข้สมองอักเสบเจอี (เข็มที่ 2)"
+  ],
+  "4y": [
+    "คอตีบ-บาดทะยัก-ไอกรน (กระตุ้น)",
+    "โปลิโอชนิดหยอด (ครั้งที่ 2)"
+  ],
+  "p5a": [
+    "วัคซีนป้องกันมะเร็งปากมดลูก เอชพีวี (เข็มที่ 1)"
+  ],
+  "p5b": [
+    "วัคซีนป้องกันมะเร็งปากมดลูก เอชพีวี (เข็มที่ 2)"
+  ],
+  "12y": [
+    "วัคซีนคอตีบ-บาดทะยัก (กระตุ้น)"
+  ]
+};
+
+const ageGroupSelect = document.getElementById('ageGroup');
+const vaccineListBox = document.getElementById('vaccineListBox');
+const vaccineChkGrid = document.getElementById('vaccineChkGrid');
+const vaccineOtherBox = document.getElementById('vaccineOtherBox');
+
+ageGroupSelect.addEventListener('change', () => {
+  const val = ageGroupSelect.value;
+  vaccineChkGrid.innerHTML = '';
+
+  if (val === 'other' || !VACCINE_MAP[val]) {
+    vaccineListBox.style.display = 'none';
+    vaccineOtherBox.classList.add('show');
+    return;
+  }
+
+  vaccineOtherBox.classList.remove('show');
+  vaccineListBox.style.display = 'block';
+
+  VACCINE_MAP[val].forEach((name, i) => {
+    const label = document.createElement('label');
+    label.className = 'chk';
+    label.innerHTML = `<input type="checkbox" name="vaccineChk" value="${name}"><span>${name}</span>`;
+    vaccineChkGrid.appendChild(label);
+  });
+
+  // เพิ่มตัวเลือก "อื่นๆ" ท้ายรายการเสมอ
+  const otherLabel = document.createElement('label');
+  otherLabel.className = 'chk';
+  otherLabel.innerHTML = `<input type="checkbox" id="vaccineChkOther" value="อื่นๆ"><span>อื่นๆ ที่ได้รับในนัดนี้</span>`;
+  vaccineChkGrid.appendChild(otherLabel);
+
+  document.getElementById('vaccineChkOther').addEventListener('change', (e) => {
+    vaccineOtherBox.classList.toggle('show', e.target.checked);
+  });
+});
+
+const otherChk = document.getElementById('otherChk').querySelector('input');
+const symptomOtherBox = document.getElementById('symptomOtherBox');
+otherChk.addEventListener('change', () => {
+  symptomOtherBox.classList.toggle('show', otherChk.checked);
+});
+
+const form = document.getElementById('aefiForm');
+const submitBtn = document.getElementById('submitBtn');
+const severityErr = document.getElementById('severityErr');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const vaccineErr = document.getElementById('vaccineErr');
+  const anyVaccineChecked = vaccineChkGrid.querySelectorAll('input:checked').length > 0;
+  const otherVaccineFilled = ageGroupSelect.value === 'other' && document.getElementById('vaccineOther').value.trim();
+  if (!anyVaccineChecked && !otherVaccineFilled) {
+    vaccineErr.classList.add('show');
+    (vaccineListBox.style.display !== 'none' ? vaccineListBox : vaccineOtherBox).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  vaccineErr.classList.remove('show');
+
+  const severity = form.querySelector('input[name="severity"]:checked');
+  if(!severity){
+    severityErr.classList.add('show');
+    document.querySelector('.severity').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  severityErr.classList.remove('show');
+
+  const symptoms = Array.from(document.querySelectorAll('#symptomGrid input:checked'))
+    .map(el => el.value === 'อื่นๆ' ? ('อื่นๆ: ' + (document.getElementById('symptomOther').value || '-')) : el.value);
+
+  const ageGroupText = ageGroupSelect.options[ageGroupSelect.selectedIndex]
+    ? ageGroupSelect.options[ageGroupSelect.selectedIndex].text
+    : '';
+
+  const selectedVaccines = Array.from(vaccineChkGrid.querySelectorAll('input:checked'))
+    .map(el => el.value === 'อื่นๆ'
+      ? ('อื่นๆ: ' + (document.getElementById('vaccineOther').value || '-'))
+      : el.value);
+
+  if (ageGroupSelect.value === 'other') {
+    const otherName = document.getElementById('vaccineOther').value.trim();
+    if (otherName) selectedVaccines.push('อื่นๆ: ' + otherName);
+  }
+
+  const vaccineValue = ageGroupText + (selectedVaccines.length ? ' — ' + selectedVaccines.join(', ') : '');
+
+  const payload = {
+    source: 'ผู้ปกครองแจ้งเอง',
+    childName: document.getElementById('childName').value.trim(),
+    hn: document.getElementById('hn').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    reporterName: document.getElementById('reporterName').value.trim(),
+    ageGroup: ageGroupText,
+    vaccine: vaccineValue,
+    vaccineDate: document.getElementById('vaccineDate').value,
+    symptoms: symptoms.join(', '),
+    symptomDate: document.getElementById('symptomDate').value,
+    symptomTime: document.getElementById('symptomTime').value,
+    severity: severity.value,
+    submittedAt: new Date().toISOString()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'กำลังส่งข้อมูล...';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    document.getElementById('formArea').classList.add('hidden');
+    document.getElementById('resultOk').classList.add('show');
+  })
+  .catch(() => {
+    document.getElementById('formArea').classList.add('hidden');
+    document.getElementById('resultErr').classList.add('show');
+  })
+  .finally(() => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'ส่งข้อมูลแจ้งอาการ';
+  });
+});
+
+function resetForm(){
+  form.reset();
+  vaccineOtherBox.classList.remove('show');
+  vaccineListBox.style.display = 'none';
+  vaccineChkGrid.innerHTML = '';
+  symptomOtherBox.classList.remove('show');
+  document.getElementById('resultOk').classList.remove('show');
+  document.getElementById('formArea').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
